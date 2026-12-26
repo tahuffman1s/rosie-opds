@@ -116,7 +116,7 @@ impl CurlTransport {
         let ua = concat!(
             "rosie-opds/",
             env!("CARGO_PKG_VERSION"),
-            " (+https://github.com/tahuffman1s/rosie-apps)"
+            " (+https://github.com/tahuffman1s/rosie-opds)"
         );
         let mut cmd = std::process::Command::new("curl");
         cmd.args([

@@ -83,20 +83,20 @@ Data in `/mnt/ext1/eros/app-data/eros.opds/`: `sources.json` (the catalogs), `do
 
 Demo scenes on made-up data (`OPDS_DEMO=<scene>`, scripts in `sim/`):
 
-![home](../../docs/screenshots/opds-home.png)
-![add](../../docs/screenshots/opds-add.png)
-![add-kb](../../docs/screenshots/opds-add-kb.png)
-![browse](../../docs/screenshots/opds-browse.png)
-![books](../../docs/screenshots/opds-books.png)
-![book](../../docs/screenshots/opds-book.png)
-![downloading](../../docs/screenshots/opds-downloading.png)
-![book-saved](../../docs/screenshots/opds-book-saved.png)
-![search](../../docs/screenshots/opds-search.png)
-![results](../../docs/screenshots/opds-results.png)
-![downloads](../../docs/screenshots/opds-downloads.png)
-![source](../../docs/screenshots/opds-source.png)
-![login](../../docs/screenshots/opds-login.png)
-![locked](../../docs/screenshots/opds-locked.png)
+![home](docs/screenshots/opds-home.png)
+![add](docs/screenshots/opds-add.png)
+![add-kb](docs/screenshots/opds-add-kb.png)
+![browse](docs/screenshots/opds-browse.png)
+![books](docs/screenshots/opds-books.png)
+![book](docs/screenshots/opds-book.png)
+![downloading](docs/screenshots/opds-downloading.png)
+![book-saved](docs/screenshots/opds-book-saved.png)
+![search](docs/screenshots/opds-search.png)
+![results](docs/screenshots/opds-results.png)
+![downloads](docs/screenshots/opds-downloads.png)
+![source](docs/screenshots/opds-source.png)
+![login](docs/screenshots/opds-login.png)
+![locked](docs/screenshots/opds-locked.png)
 
 Others: `empty`, `add-error`, `add-login`, `remove`, `delete`, `offline`, `noresults`.
 
@@ -104,7 +104,7 @@ Regenerate one:
 
 ```
 ROSIE_PLATFORM=sim ROSIE_APP_DATA=$(mktemp -d) ROSIE_SIM_ROOT=$(mktemp -d) OPDS_DEMO=book \
-  ROSIE_SIM_SCRIPT=apps/opds/sim/book.txt ROSIE_SIM_OUT=out.png cargo run -p rosie-opds
+  ROSIE_SIM_SCRIPT=sim/book.txt ROSIE_SIM_OUT=out.png cargo run -p rosie-opds
 ```
 
 Scenes read `tests/fixtures` and never use the network. `OPDS_DEMO=live:<address>` adds a real
@@ -139,3 +139,10 @@ shape with the Feeds app), `net` (transport, Basic login and its scope), `worker
 catalog, search, cover, download), `store` (catalogs, downloads, file names), `directory`
 (public catalogs), `ui` (state and messages; `views` the screens; `demo` scenes and the
 fixture transport).
+
+## Releases
+
+A push to `main` with a new version in `app.toml` (and the same in `Cargo.toml`) is tested, built and
+released here as `v<version>` by the workflow all of Rosie's apps share
+([rosie-apps](https://github.com/tahuffman1s/rosie-apps), `app.yml`). Rosie's store, whose signed
+index rosie-apps keeps, takes the latest release from here.

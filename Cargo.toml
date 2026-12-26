@@ -1,9 +1,9 @@
 [package]
 name = "rosie-opds"
 version = "0.1.0"
-edition.workspace = true
-license.workspace = true
-repository.workspace = true
+edition = "2021"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/tahuffman1s/rosie-opds"
 description = "OPDS catalog browser for Rosie: add catalogs, browse and search them, download books"
 
 [lib]
@@ -14,7 +14,7 @@ name = "opds"
 path = "src/main.rs"
 
 [dependencies]
-rosie-app.workspace = true
+rosie-app = { git = "https://github.com/tahuffman1s/rosie", rev = "f7861f5" }
 # Same HTTPS stack as Rosie's store and updater (rustls + webpki-roots, certificates verified).
 # gzip: catalog feeds compress to a fraction of their size, which matters on the device's Wi-Fi.
 ureq = { version = "2", default-features = false, features = ["tls", "gzip"] }
@@ -26,3 +26,10 @@ png = "0.18"
 
 [dev-dependencies]
 tempfile = "3"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

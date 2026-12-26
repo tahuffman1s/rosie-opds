@@ -177,7 +177,7 @@ const ACCEPT: &str = "application/atom+xml;profile=opds-catalog, application/ato
 const UA: &str = concat!(
     "rosie-opds/",
     env!("CARGO_PKG_VERSION"),
-    " (+https://github.com/tahuffman1s/rosie-apps)"
+    " (+https://github.com/tahuffman1s/rosie-opds)"
 );
 
 impl Default for UreqTransport {
