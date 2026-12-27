@@ -1,6 +1,6 @@
 id          = "eros.opds"
 name        = "OPDS"
-version     = "0.1.1"
+version     = "0.1.2"
 exec        = "bin/opds"
 icon        = "icon.svg"
 min_rosie   = "0.1.0"
